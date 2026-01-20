@@ -1,0 +1,66 @@
+{
+  "contact": {
+    "name": "sakshi 🫶💗",
+    "remoteJid": "252672976359499@lid",
+    "tenantSessionId": "client_06c897",
+    "profilePicUrl": null,
+    "lastMessageAt": "2026-01-19T15:05:50.350Z"
+  },
+  "messages": [
+    {
+      "_id": "696e484e5b61faa2feae7b43",
+      "remoteJid": "252672976359499@lid",
+      "fromMe": false,
+      "type": "conversation",
+      "content": "😂😂",
+      "mediaPath": null,
+      "mediaUrl": null,
+      "isViewOnce": false,
+      "timestamp": "2026-01-19T15:05:47.000Z",
+      "metadata": {
+        "key": {
+          "remoteJid": "252672976359499@lid",
+          "remoteJidAlt": "919137209605@s.whatsapp.net",
+          "fromMe": false,
+          "id": "AC526043944497159DB09E06177DEBBD",
+          "participant": "",
+          "addressingMode": "lid"
+        },
+        "messageTimestamp": 1768835147,
+        "pushName": "sakshi 🫶💗",
+        "broadcast": false,
+        "retryCount": 1,
+        "message": {
+          "conversation": "😂😂",
+          "messageContextInfo": {
+            "threadId": [],
+            "deviceListMetadata": {
+              "senderKeyIndexes": [],
+              "recipientKeyIndexes": [],
+              "senderKeyHash": "/kBM1jzplYbZgg==",
+              "senderTimestamp": {
+                "low": 1768798406,
+                "high": 0,
+                "unsigned": true
+              },
+              "recipientKeyHash": "JFddNcbUCaR22g==",
+              "recipientTimestamp": {
+                "low": 1768824839,
+                "high": 0,
+                "unsigned": true
+              }
+            },
+            "deviceListMetadataVersion": 2,
+            "messageSecret": "w5zMzJ8aHfVQNIhnwZkd6ZI7nQWlgfD8NttOpZBFjSI="
+          }
+        },
+        "tenantSessionId": "client_06c897"
+      },
+      "createdAt": "2026-01-19T15:05:50.577Z",
+      "updatedAt": "2026-01-19T15:05:50.577Z",
+      "__v": 0
+    }
+  ],
+  "totalMessages": 1,
+  "exportDate": "2026-01-19T17:06:49.447Z"
+}

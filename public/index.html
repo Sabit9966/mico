@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE BLACK | COMMAND CENTER</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script> <!-- Icons -->
+</head>
+
+<body>
+    <div class="overlay"></div>
+
+    <div class="sidebar">
+        <div class="logo">THE BLACK</div>
+        <div class="menu-item active" onclick="showSection('sessions')"><i class="fas fa-server"></i> <span
+                class="menu-text">Sessions</span></div>
+        <div class="menu-item" onclick="showSection('contacts')"><i class="fas fa-address-book"></i> <span
+                class="menu-text">Contacts</span></div>
+        <div class="menu-item" onclick="showSection('logs')"><i class="fas fa-terminal"></i> <span
+                class="menu-text">Logs</span></div>
+        <div class="menu-item" onclick="showSection('bulk')"><i class="fas fa-paper-plane"></i> <span
+                class="menu-text">Bulk Sender</span></div>
+    </div>
+
+    <div class="main-content">
+        <!-- NOTIFICATION TOAST AREA -->
+        <div id="notification-toast" class="notification-toast"></div>
+
+        <!-- SESSIONS SECTION -->
+        <section id="sessions" class="section active">
+            <h1>Active Sessions</h1>
+            <div class="card-grid" id="session-container">
+                <!-- Session Cards Injected Here -->
+            </div>
+
+            <div class="control-panel">
+                <input type="text" id="new-session-id" placeholder="Enter New Session ID">
+                <button onclick="createSession()">INITIALIZE</button>
+            </div>
+            <div id="qr-display"></div>
+        </section>
+
+        <!-- CONTACTS SECTION -->
+        <section id="contacts" class="section" style="display:none;">
+            <h1>Captured Contacts</h1>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Push Name</th>
+                            <th>JID (Phone)</th>
+                            <th>Last Active</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="contact-table-body">
+                        <!-- Contacts Injected Here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- BULK MESSAGING SECTION -->
+        <section id="bulk" class="section" style="display:none;">
+            <h1>Bulk Messaging</h1>
+            <div class="card">
+                <div class="form-group">
+                    <label>Select Session</label>
+                    <select id="bulk-session-select">
+                        <option value="">-- Select Session --</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Target Numbers (comma separated, e.g. 1234567890@s.whatsapp.net)</label>
+                    <textarea id="bulk-targets" rows="4"
+                        placeholder="1234567890@s.whatsapp.net, 0987654321@s.whatsapp.net"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Message Content</label>
+                    <textarea id="bulk-message" rows="4" placeholder="Type your message here..."></textarea>
+                </div>
+                <button onclick="sendBulkMessages()">🚀 Launch Campaign</button>
+            </div>
+        </section>
+
+        <!-- GALLERY MODAL -->
+        <div id="gallery-modal" class="modal">
+            <div class="modal-content">
+                <span class="close-btn" onclick="closeModal('gallery-modal')">&times;</span>
+                <h2 id="gallery-title">Media Gallery</h2>
+                <div class="gallery-grid" id="gallery-grid"></div>
+            </div>
+        </div>
+
+        <!-- CHAT MODAL -->
+        <div id="chat-modal" class="modal">
+            <div class="modal-content large">
+                <span class="close-btn" onclick="closeModal('chat-modal')">&times;</span>
+                <div class="modal-header">
+                    <h2 id="chat-title">Conversation</h2>
+                    <input type="text" id="chat-search" placeholder="Search messages..." onkeyup="filterMessages()">
+                </div>
+                <div class="chat-window" id="chat-window"></div>
+            </div>
+        </div>
+
+        <!-- LIGHTBOX MODAL -->
+        <div id="lightbox-modal" class="modal lightbox">
+            <span class="close-btn lightbox-close" onclick="closeModal('lightbox-modal')">&times;</span>
+            <div class="lightbox-content">
+                <img id="lightbox-img" src="" style="display:none;">
+                <video id="lightbox-video" src="" controls style="display:none;"></video>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
